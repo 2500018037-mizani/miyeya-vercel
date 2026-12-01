@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#240d20" />
+    <meta name="description" content="Official Links — Miyeya" />
+    <!-- Ikon Miyeya: berkas lokal (termasuk dalam paket ZIP) -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://i.ibb.co.com/wNWyY7NC/7e070386-03b8-4f83-a93e-ff5c000c1120.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="https://i.ibb.co.com/wNWyY7NC/7e070386-03b8-4f83-a93e-ff5c000c1120.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="https://i.ibb.co.com/wNWyY7NC/7e070386-03b8-4f83-a93e-ff5c000c1120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://i.ibb.co.com/wNWyY7NC/7e070386-03b8-4f83-a93e-ff5c000c1120.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Miyeya • My World</title>
+    <style>
+      :root {
+        --accent: #ff61af;
+        --cream: #fff1f9;
+        --muted: #e7c5d8;
+        --stroke: rgba(255, 151, 206, 0.24);
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        min-height: 100%;
+        background: #0f0710;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        font-family: ui-monospace, Consolas, "Courier New", monospace;
+        color: var(--cream);
+        overflow-x: hidden;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        font: inherit;
+      }
+      .scene {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background: #190a17;
+      }
+      .base,
+      .custom-wallpaper,
+      .ambient,
+      .symbols,
+      .wave-svg,
+      .glimmer,
+      .vignette,
+      .scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .base {
+        background:
+          radial-gradient(
+            ellipse 70% 65% at 22% 21%,
+            #512044 0%,
+            transparent 72%
+          ),
+          radial-gradient(
+            ellipse 48% 80% at 100% 82%,
+            #541939 0%,
+            transparent 78%
+          ),
+          linear-gradient(124deg, #1f0b1a 8%, #110813 53%, #291124);
+      }
+      .custom-wallpaper {
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .wallpaper-shade {
+        position: absolute;
+        inset: 0;
+        background: #130914;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ambient {
+        inset: -25%;
+        background:
+          radial-gradient(
+            ellipse 45% 30% at 25% 50%,
+            rgba(255, 98, 174, 0.31),
+            transparent 74%
+          ),
+          radial-gradient(
+            ellipse 55% 24% at 76% 56%,
+            rgba(255, 98, 174, 0.31),
+            transparent 72%
+          );
+        filter: blur(44px);
+        animation: ambientDrift 9s ease-in-out infinite alternate;
+      }
+      @keyframes ambientDrift {
+        0% {
+          transform: translate(-3%, -3%) rotate(-4deg);
+        }
+        100% {
+          transform: translate(4%, 4%) rotate(5deg);
+        }
+      }
+      .symbols {
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: 1;
+      }
+      .wave-svg {
+        width: 120%;
+        height: 80%;
+        inset: auto -10% -15%;
+        opacity: 0.48;
+        filter: blur(9px) drop-shadow(0 0 12px rgba(255, 95, 170, 0.32));
+        animation: ribbonRide 7.5s ease-in-out infinite alternate;
+      }
+      .wave-svg.upper {
+        inset: -25% -14% auto;
+        width: 130%;
+        transform: rotate(180deg);
+        opacity: 0.26;
+        animation: upperRide 11s ease-in-out infinite alternate;
+      }
+      @keyframes ribbonRide {
+        0% {
+          transform: translate3d(-2%, 2%, 0) scaleY(0.88);
+        }
+        100% {
+          transform: translate3d(3%, -6%, 0) scaleY(1.16);
+        }
+      }
+      @keyframes upperRide {
+        0% {
+          transform: rotate(180deg) translateX(-3%) translateY(0);
+        }
+        100% {
+          transform: rotate(180deg) translateX(4%) translateY(8%);
+        }
+      }
+      .scanlines {
+        opacity: 0.1;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 3px,
+          rgba(0, 0, 0, 0.5) 4px,
+          transparent 5px
+        );
+      }
+      .glimmer {
+        background-image:
+          radial-gradient(circle, #fff1fa 0 1px, transparent 2px),
+          radial-gradient(circle, #ff8cc9 0 1px, transparent 2px);
+        background-position:
+          12% 25%,
+          87% 75%;
+        background-size:
+          297px 241px,
+          217px 187px;
+        opacity: 0.18;
+        animation: sparkle 3s ease-in-out infinite alternate;
+      }
+      @keyframes sparkle {
+        0% {
+          opacity: 0.07;
+        }
+        100% {
+          opacity: 0.28;
+        }
+      }
+      .vignette {
+        background: radial-gradient(
+          ellipse at center,
+          transparent 30%,
+          rgba(0, 0, 0, 0.44) 100%
+        );
+      }
+      .topline {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(92%, 500px);
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 98, 174, 0.31),
+          transparent
+        );
+      }
+      .screen {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 24px 38px;
+        isolation: isolate;
+      }
+      .wrap {
+        width: min(100%, 980px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      .welcome {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #ffd9ee;
+        font-size: 12px;
+        letter-spacing: 0.28em;
+        text-align: center;
+        text-shadow: 0 0 22px rgba(255, 98, 176, 0.77);
+        font-weight: 700;
+        animation: fadeUp 0.85s both;
+      }
+      .welcome::before,
+      .welcome::after {
+        content: "";
+        display: inline-block;
+        width: 38px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #ff91c9);
+      }
+      .welcome::after {
+        transform: rotate(180deg);
+      }
+      .profile-card {
+        position: relative;
+        width: min(100%, 460px);
+        padding: 30px 28px 27px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 165, 217, 0.38);
+        background: linear-gradient(
+          150deg,
+          rgba(45, 21, 37, 0.9),
+          rgba(27, 13, 24, 0.9) 65%,
+          rgba(49, 18, 39, 0.91)
+        );
+        box-shadow:
+          0 16px 60px rgba(0, 0, 0, 0.54),
+          inset 0 1px 0 rgba(255, 226, 245, 0.13),
+          0 0 52px rgba(250, 77, 161, 0.18);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        overflow: hidden;
+        animation: fadeUp 0.95s 0.12s both;
+      }
+      .profile-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 16% 8%,
+          rgba(255, 120, 189, 0.13),
+          transparent 45%
+        );
+      }
+      .profile {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding-top: 4px;
+        padding-bottom: 20px;
+      }
+      .avatar-wrap {
+        position: relative;
+        width: 116px;
+        height: 116px;
+        display: grid;
+        place-items: center;
+      }
+      .avatar-ring {
+        position: absolute;
+        inset: -6px;
+        border: 1px solid rgba(255, 123, 196, 0.74);
+        border-radius: 50%;
+        box-shadow:
+          0 0 22px rgba(255, 75, 157, 0.28),
+          inset 0 0 16px rgba(255, 91, 169, 0.22);
+      }
+      .avatar-ring::after {
+        content: "";
+        position: absolute;
+        inset: -7px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        border-top-color: #ffbadf;
+        border-right-color: #ff66b5;
+        animation: orbit 9s linear infinite;
+      }
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .avatar {
+        width: 108px;
+        height: 108px;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 219, 242, 0.66);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        animation: avatarFloat 4s ease-in-out infinite alternate;
+      }
+      @keyframes avatarFloat {
+        to {
+          transform: translateY(-4px);
+        }
+      }
+      .avatar-star {
+        position: absolute;
+        color: #ffd3eb;
+        font-size: 22px;
+        filter: drop-shadow(0 0 10px #ff5caa);
+        animation: starFloat 3s ease-in-out infinite alternate;
+      }
+      .avatar-star.a {
+        top: 1px;
+        right: -21px;
+      }
+      .avatar-star.b {
+        bottom: 4px;
+        left: -16px;
+        font-size: 14px;
+        animation-delay: 0.8s;
+      }
+      @keyframes starFloat {
+        to {
+          transform: translateY(-6px) scale(1.2);
+          opacity: 0.55;
+        }
+      }
+      .profile-heading {
+        text-align: center;
+      }
+      .name {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 7vw, 48px);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        line-height: 1.1;
+        color: #fff0f9;
+        text-shadow: 0 0 18px rgba(255, 108, 183, 0.48);
+      }
+      .subtitle {
+        margin: 11px 0 0;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        color: #f3a8d6;
+      }
+      .decoration {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        justify-content: center;
+        margin-top: 17px;
+        color: #ff75ba;
+      }
+      .decoration:before,
+      .decoration:after {
+        content: "";
+        height: 1px;
+        width: 61px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 148, 201, 0.84)
+        );
+      }
+      .decoration:after {
+        transform: rotate(180deg);
+      }
+      .links {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .social {
+        position: relative;
+        min-height: 55px;
+        border: 1px solid rgba(255, 147, 205, 0.34);
+        border-radius: 14px;
+        background: linear-gradient(
+          110deg,
+          rgba(102, 29, 72, 0.48),
+          rgba(30, 13, 26, 0.72)
+        );
+        color: #fff2fa;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s,
+          transform 0.2s;
+        overflow: hidden;
+      }
+      .social:hover,
+      .social:focus-visible {
+        outline: none;
+        transform: translateY(-3px);
+        background: rgba(115, 31, 79, 0.79);
+        border-color: rgba(255, 173, 221, 0.85);
+        box-shadow: 0 0 22px rgba(255, 86, 171, 0.28);
+      }
+      .social:active {
+        transform: scale(0.98);
+      }
+      .social.support {
+        grid-column: 1/-1;
+        padding-left: 19px;
+        min-height: 60px;
+      }
+      .social .symbol {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        color: #ffb8dd;
+      }
+      .social .symbol svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+        fill: currentColor;
+      }
+      .social .label {
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+      .social .arrow {
+        margin-left: auto;
+        color: #ffaed5;
+        font-size: 18px;
+        line-height: 1;
+      }
+      .social.disabled {
+        opacity: 0.88;
+        cursor: pointer;
+      }
+      .social.disabled .arrow {
+        opacity: 0.5;
+      }
+      .byline {
+        margin: 0;
+        text-align: center;
+        font-size: 10px;
+        color: rgba(255, 205, 236, 0.66);
+        letter-spacing: 0.21em;
+        animation: fadeUp 1s 0.35s both;
+      }
+      .motion-mark {
+        position: fixed;
+        bottom: 16px;
+        right: 17px;
+        z-index: 6;
+        color: #ffc3e2;
+        font-size: 10px;
+        font-family: inherit;
+        letter-spacing: 0.09em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 133, 201, 0.25);
+        border-radius: 999px;
+        padding: 8px 10px;
+        background: rgba(34, 12, 28, 0.65);
+        backdrop-filter: blur(9px);
+        cursor: pointer;
+      }
+      .motion-mark .dot {
+        width: 7px;
+        height: 7px;
+        flex: none;
+        border-radius: 50%;
+        background: #ff5bab;
+        box-shadow: 0 0 9px #f5a;
+        animation: pulse 1.3s ease-in-out infinite alternate;
+      }
+      @keyframes pulse {
+        to {
+          opacity: 0.3;
+          box-shadow: 0 0 1px #f5a;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .toast {
+        position: fixed;
+        bottom: 60px;
+        left: 50%;
+        z-index: 20;
+        transform: translateX(-50%) translateY(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s ease;
+        max-width: calc(100vw - 30px);
+        font-size: 12px;
+        text-align: center;
+        padding: 12px 17px;
+        border-radius: 12px;
+        background: #36182c;
+        border: 1px solid #b75b92;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      @media (min-width: 800px) and (min-height: 480px) {
+        .screen {
+          padding: 48px 30px;
+        }
+        .wrap {
+          gap: 28px;
+        }
+        .profile-card {
+          width: min(100%, 920px);
+          display: grid;
+          grid-template-columns: minmax(250px, 0.93fr) 1.07fr;
+          align-items: center;
+          gap: 38px;
+          padding: 45px 50px;
+          border-radius: 28px;
+        }
+        .profile {
+          height: 100%;
+          justify-content: center;
+          padding: 12px 30px 12px 0;
+          border-right: 1px solid rgba(255, 149, 211, 0.3);
+        }
+        .avatar-wrap {
+          width: 142px;
+          height: 142px;
+        }
+        .avatar {
+          width: 133px;
+          height: 133px;
+        }
+        .name {
+          font-size: 43px;
+        }
+        .links {
+          gap: 15px;
+        }
+        .social {
+          min-height: 64px;
+          padding: 16px 18px;
+        }
+        .social.support {
+          min-height: 68px;
+        }
+        .social .label {
+          font-size: 15px;
+        }
+        .social .symbol svg {
+          width: 23px;
+          height: 23px;
+        }
+      }
+      @media (max-width: 470px) {
+        .screen {
+          padding: 56px 14px 28px;
+        }
+        .wrap {
+          gap: 18px;
+        }
+        .welcome {
+          font-size: 10px;
+          letter-spacing: 0.17em;
+          gap: 8px;
+        }
+        .welcome::before,
+        .welcome::after {
+          width: 20px;
+        }
+        .profile-card {
+          border-radius: 22px;
+          padding: 28px 18px 21px;
+        }
+        .profile {
+          gap: 17px;
+        }
+        .name {
+          font-size: clamp(30px, 8.6vw, 39px);
+          letter-spacing: 0.115em;
+        }
+        .links {
+          gap: 10px;
+        }
+        .social {
+          padding: 10px 10px;
+          gap: 7px;
+          min-height: 55px;
+        }
+        .social.support {
+          min-height: 57px;
+          padding-left: 15px;
+        }
+        .social .label {
+          font-size: 12px;
+        }
+        .social .symbol {
+          width: 22px;
+        }
+        .social .symbol svg {
+          width: 19px;
+          height: 19px;
+        }
+        .social .arrow {
+          font-size: 16px;
+        }
+        .byline {
+          font-size: 9px;
+        }
+        .motion-mark {
+          right: 10px;
+          bottom: 10px;
+          font-size: 9px;
+          padding: 7px 8px;
+        }
+      }
+      @media (max-height: 690px) and (max-width: 799px) {
+        .screen {
+          align-items: flex-start;
+        }
+        .avatar-wrap {
+          width: 95px;
+          height: 95px;
+        }
+        .avatar {
+          width: 87px;
+          height: 87px;
+        }
+        .profile {
+          gap: 12px;
+          padding-bottom: 15px;
+        }
+        .profile-card {
+          padding-top: 20px;
+        }
+        .welcome {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .scene *,
+        .profile-card,
+        .welcome,
+        .byline,
+        .avatar,
+        .avatar-ring::after,
+        .avatar-star,
+        .motion-mark .dot {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+        }
+        .social,
+        .toast {
+          transition: none !important;
+        }
+      }
+    </style>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="base"></div>
+      <div class="custom-wallpaper" id="customWallpaper"></div>
+      <div class="wallpaper-shade" id="wallpaperShade"></div>
+      <div class="ambient"></div>
+      <svg
+        class="wave-svg upper"
+        viewBox="0 0 1440 460"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="wave-top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb5d9" stop-opacity=".03" />
+            <stop offset=".6" stop-color="#ff77b9" stop-opacity=".16" />
+            <stop offset="1" stop-color="#e83e91" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 165 C280 -55 480 360 760 140 S1220 -40 1440 190 L1440 460 L0 460Z"
+          fill="url(#wave-top)"
+          stroke="#ff8cbe"
+          stroke-opacity=".42"
+          stroke-width="3"
+        />
+      </svg>
+      <canvas class="symbols" id="symbolCanvas"></canvas>
+      <svg class="wave-svg" viewBox="0 0 1440 460" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="wave-bottom" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff9dd0" stop-opacity=".03" />
+            <stop offset=".54" stop-color="#ff65b0" stop-opacity=".35" />
+            <stop offset="1" stop-color="#7c164f" stop-opacity=".03" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 210 C245 -20 460 380 730 184 S1200 45 1440 210 L1440 460 L0 460Z"
+          fill="url(#wave-bottom)"
+          stroke="#ff9aca"
+          stroke-opacity=".38"
+          stroke-width="3"
+        />
+      </svg>
+      <div class="glimmer"></div>
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+      <div class="topline"></div>
+    </div>
+    <main class="screen">
+      <div class="wrap">
+        <p class="welcome">
+          <span aria-hidden="true">✦</span
+          ><span id="welcomeText">WELCOME TO MY WORLD</span
+          ><span aria-hidden="true">✦</span>
+        </p>
+        <section
+          class="profile-card"
+          aria-label="Profil dan media sosial Miyeya"
+        >
+          <div class="profile">
+            <div class="avatar-wrap">
+              <span class="avatar-ring"></span>
+              <img
+                class="avatar"
+                id="avatar"
+                src="assets/Miyeya-avatar.jpg"
+                alt="Foto profil Miyeya"
+                width="140"
+                height="140"
+              />
+              <span class="avatar-star a" aria-hidden="true">✦</span
+              ><span class="avatar-star b" aria-hidden="true">✧</span>
+            </div>
+            <div class="profile-heading">
+              <h1 class="name" id="profileName">Miyeya</h1>
+              <p class="subtitle" id="subtitle">GAMING • CREATOR • LIVE</p>
+              <div class="decoration" aria-hidden="true">✦ ✦ ✦</div>
+            </div>
+          </div>
+          <nav class="links" id="socialLinks" aria-label="Link media sosial">
+            <!-- Dibuat otomatis lewat konfigurasi -->
+          </nav>
+        </section>
+        <p class="byline">✧ &nbsp; Miyeya'S LITTLE CORNER &nbsp; ✧</p>
+      </div>
+    </main>
+    <button
+      class="motion-mark"
+      id="motionToggle"
+      type="button"
+      aria-label="Jeda atau lanjutkan animasi"
+    >
+      <span class="dot"></span><span id="motionText">BG ANIMATED</span>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      (() => {
+        "use strict";
+        const DEFAULT = {
+          name: "Miyeya",
+          welcome: "WELCOME TO MY WORLD",
+          subtitle: "GAMING • CREATOR • LIVE",
+          avatar: "assets/Miyeya-avatar.jpg",
+          backgroundPortrait: "assets/sms.jpg",
+          backgroundLandscape: "assets/sms.jpg",
+          backgroundDarkness: 0.3,
+          accent: "#ff61af",
+          animation: {
+            enabled: true,
+            speed: 1,
+            waveStrength: 1.25,
+            symbolGap: 22,
+            symbols: "@%#+-×*=~:><?",
+            opacity: 0.95,
+          },
+          links: [
+            { id: "sociabuzz", label: "Support Me (Sociabuzz)", url: "" },
+            { id: "discord", label: "Discord", url: "" },
+            { id: "tiktok", label: "TikTok", url: "" },
+            { id: "youtube", label: "YouTube", url: "" },
+            { id: "instagram", label: "Instagram", url: "" },
+          ],
+        };
+        const supplied = window.SHAKYNEE_CONFIG || {};
+        const settings = {
+          ...DEFAULT,
+          ...supplied,
+          animation: { ...DEFAULT.animation, ...(supplied.animation || {}) },
+        };
+        document.documentElement.style.setProperty("--accent", settings.accent);
+        document.title = settings.name + " • My World";
+        document.querySelector("#profileName").textContent = settings.name;
+        document.querySelector("#welcomeText").textContent = settings.welcome;
+        document.querySelector("#subtitle").textContent = settings.subtitle;
+        const avatar = document.querySelector("#avatar");
+        if (settings.avatar) avatar.src = settings.avatar;
+        avatar.alt = "Foto profil " + settings.name;
+        const icons = {
+          sociabuzz:
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.2-5.2-9.7-10.2C.7 5.3 4.9 2.9 8 4.1c1.7.7 2.9 2.2 4 3.4 1.1-1.2 2.3-2.7 4-3.4 3.1-1.2 7.3 1.2 5.7 6.7C20.2 15.8 12 21 12 21Z"/></svg>',
+          discord:
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.5a18.3 18.3 0 0 0-4.4-1.4l-.5 1a17.6 17.6 0 0 0-5.2 0l-.5-1a18.3 18.3 0 0 0-4.4 1.4C1.7 9.6 1 13.7 1.4 17.8c1.7 1.3 3.4 2.1 5.2 2.5l1.1-1.8c-.6-.2-1.2-.5-1.7-.8l.4-.3c3.3 1.5 7.9 1.5 11.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8c1.8-.4 3.5-1.2 5.2-2.5.5-4.7-.7-8.7-3.1-12.3ZM8.3 15.4c-.9 0-1.7-.9-1.7-2 0-1.2.7-2.1 1.7-2.1 1 0 1.7.9 1.7 2.1s-.7 2-1.7 2Zm7.4 0c-1 0-1.7-.9-1.7-2s.7-2.1 1.7-2.1 1.7.9 1.7 2.1-.7 2-1.7 2Z"/></svg>',
+          tiktok:
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2c.3 2.6 1.7 4.2 4.4 4.4v4c-1.8 0-3.3-.5-4.6-1.5v6.2a6.7 6.7 0 1 1-6.7-6.8c.4 0 .9.1 1.3.1v4.3a2.7 2.7 0 1 0 1.5 2.4V2h4.1Z"/></svg>',
+          youtube:
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.3a3 3 0 0 0-2.1-2.1C18.1 4.7 12 4.7 12 4.7s-6.1 0-7.9.5A3 3 0 0 0 2 7.3a31.2 31.2 0 0 0 0 9.4 3 3 0 0 0 2.1 2.1c1.8.5 7.9.5 7.9.5s6.1 0 7.9-.5a3 3 0 0 0 2.1-2.1 31.2 31.2 0 0 0 0-9.4ZM10 15.4V8.6l6 3.4-6 3.4Z"/></svg>',
+          instagram:
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 2h9.4A5.3 5.3 0 0 1 22 7.3v9.4a5.3 5.3 0 0 1-5.3 5.3H7.3A5.3 5.3 0 0 1 2 16.7V7.3A5.3 5.3 0 0 1 7.3 2Zm0 2.1a3.2 3.2 0 0 0-3.2 3.2v9.4a3.2 3.2 0 0 0 3.2 3.2h9.4a3.2 3.2 0 0 0 3.2-3.2V7.3a3.2 3.2 0 0 0-3.2-3.2H7.3Zm4.7 2.4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.1a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm5.7-2.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z"/></svg>',
+        };
+        let toastTimer;
+        const toast = document.getElementById("toast");
+        const showToast = (message) => {
+          toast.textContent = message;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+        };
+        const nav = document.querySelector("#socialLinks");
+        for (const info of settings.links) {
+          const a = document.createElement("a");
+          const isURL = /^https?:\/\//i.test(String(info.url || ""));
+          a.className =
+            "social" +
+            (info.id === "sociabuzz" ? " support" : "") +
+            (!isURL ? " disabled" : "");
+          if (isURL) {
+            a.href = info.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          } else {
+            a.href = "#";
+            a.addEventListener("click", (e) => {
+              e.preventDefault();
+              showToast("Link " + info.label + " Belum Ada Rencana");
+            });
+          }
+          const ic = document.createElement("span");
+          ic.className = "symbol";
+          ic.innerHTML = icons[info.id] || icons.sociabuzz;
+          const label = document.createElement("span");
+          label.className = "label";
+          label.textContent = info.label;
+          const arr = document.createElement("span");
+          arr.className = "arrow";
+          arr.setAttribute("aria-hidden", "true");
+          arr.textContent = "›";
+          a.append(ic, label, arr);
+          nav.appendChild(a);
+        }
+        const customWallpaper = document.querySelector("#customWallpaper");
+        const wallpaperShade = document.querySelector("#wallpaperShade");
+        const updateWallpaper = () => {
+          const portrait =
+            window.matchMedia("(max-width: 799px)").matches ||
+            window.innerHeight > window.innerWidth;
+          const path = portrait
+            ? settings.backgroundPortrait
+            : settings.backgroundLandscape;
+          if (path) {
+            customWallpaper.style.backgroundImage =
+              "url(" + JSON.stringify(path) + ")";
+            customWallpaper.style.opacity = "0.87";
+            wallpaperShade.style.opacity = String(
+              Math.min(1, Math.max(0, settings.backgroundDarkness)),
+            );
+          } else {
+            customWallpaper.style.opacity = "0";
+            customWallpaper.style.backgroundImage = "none";
+            wallpaperShade.style.opacity = "0";
+          }
+        };
+        window.addEventListener("resize", updateWallpaper, { passive: true });
+        updateWallpaper();
+        const canvas = document.getElementById("symbolCanvas");
+        const ctx = canvas.getContext("2d", { alpha: true });
+        let width = 0,
+          height = 0,
+          dpr = 1,
+          lastDraw = 0,
+          paused = false;
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        const ani = settings.animation;
+        const measure = () => {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+          canvas.width = Math.ceil(width * dpr);
+          canvas.height = Math.ceil(height * dpr);
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        const chars = Array.from(String(ani.symbols || "@%#+×*"));
+        const pseudo = (i, j) => {
+          let x = Math.imul(i + 31, 374761393) ^ Math.imul(j + 17, 668265263);
+          x = Math.imul(x ^ (x >>> 13), 1274126177);
+          return ((x ^ (x >>> 16)) >>> 0) / 4294967295;
+        };
+        const gap = Math.max(17, Math.min(31, Number(ani.symbolGap) || 22));
+        const speed = Math.max(0.2, Math.min(3, Number(ani.speed) || 1));
+        const strength = Math.max(
+          0.1,
+          Math.min(2.5, Number(ani.waveStrength) || 1.25),
+        );
+        const opacity = Math.max(0, Math.min(1, Number(ani.opacity) || 0.95));
+        const paint = (ms) => {
+          const t = ms * 0.001 * speed;
+          ctx.clearRect(0, 0, width, height);
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font =
+            "bold " + Math.round(gap * 0.58) + "px ui-monospace, monospace";
+          const cols = Math.ceil(width / gap) + 2,
+            rows = Math.ceil(height / gap) + 9;
+          // Both glyph positions and their highlights travel in moving sine-wave bands.
+          // This creates unmistakable flowing ripples, not a static background texture.
+          for (let c = -1; c < cols; c++) {
+            const x = (c + 0.5) * gap;
+            const bend =
+              (Math.sin(x * 0.01 - t * 1.45) * 23 +
+                Math.sin(x * 0.019 + t * 0.83) * 12) *
+              strength;
+            for (let r = -5; r < rows; r++) {
+              const n = pseudo(c, r),
+                n2 = pseudo(r, c + 12);
+              const y =
+                (r + 0.5) * gap + bend + Math.sin(t * 0.7 + r * 0.42) * 3;
+              if (y < -24 || y > height + 24) continue;
+              const band = Math.sin(
+                (y + Math.sin(x * 0.008 - t) * 38) * 0.029 -
+                  t * 1.6 +
+                  Math.sin(x * 0.01 + t * 0.65) * 1.2,
+              );
+              const crest = Math.pow(Math.max(0, (band + 1) * 0.5), 1.8);
+              const twinkle = 0.74 + 0.26 * Math.sin(t * 2.4 + n * 13);
+              const alpha =
+                (0.32 + 0.67 * crest) * (0.66 + 0.34 * n2) * twinkle * opacity;
+              ctx.globalAlpha = alpha;
+              const warm = n > 0.87 && crest > 0.4;
+              ctx.fillStyle = warm
+                ? "#ffeaf5"
+                : crest > 0.72
+                  ? "#ffcbeb"
+                  : crest > 0.35
+                    ? "#ff9fce"
+                    : "#ca598f";
+              const idx = Math.floor(n * chars.length) % chars.length;
+              ctx.fillText(
+                chars[idx],
+                x + Math.sin(t * 0.33 + c * 0.3 + r * 0.2) * 1.4,
+                y,
+              );
+            }
+          }
+          ctx.globalAlpha = 1;
+        };
+        let raf = 0;
+
+        const updateButton = () => {
+          document.getElementById("motionText").textContent = paused
+            ? "▶ PLAY ANIMASI"
+            : "⏸ PAUSE ANIMASI";
+
+          document.querySelector(".motion-mark .dot").style.animationPlayState =
+            paused ? "paused" : "running";
+
+          document
+            .querySelectorAll(".ambient,.wave-svg,.glimmer,.avatar")
+            .forEach((element) => {
+              element.style.animationPlayState = paused ? "paused" : "running";
+            });
+
+          document.body.classList.toggle("paused", paused);
+        };
+
+        document
+          .getElementById("motionToggle")
+          .addEventListener("click", () => {
+            paused = !paused;
+            updateButton();
+            if (!paused) {
+              lastDraw = 0;
+              raf = requestAnimationFrame(loop);
+            }
+          });
+        function loop(ms) {
+          if (paused || document.hidden) return;
+          if (ms - lastDraw >= 32) {
+            lastDraw = ms;
+            paint(ms);
+          }
+          raf = requestAnimationFrame(loop);
+        }
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && !paused) {
+            cancelAnimationFrame(raf);
+            lastDraw = 0;
+            raf = requestAnimationFrame(loop);
+          }
+        });
+        window.addEventListener(
+          "resize",
+          () => {
+            measure();
+            if (paused) paint(0);
+          },
+          { passive: true },
+        );
+        // Reduced motion: static decorative background rather than ongoing movement.
+        const style = document.createElement("style");
+        style.textContent =
+          ".paused .ambient,.paused .wave-svg,.paused .glimmer,.paused .avatar,.paused .avatar-star,.paused .avatar-ring::after,.paused .motion-mark .dot{animation-play-state:paused!important}";
+        document.head.append(style);
+        measure();
+        paint(0);
+        updateButton();
+        if (!paused) raf = requestAnimationFrame(loop);
+        window.__SHAKYNEE_DEBUG__ = () => ({
+          canvasWidth: canvas.width,
+          canvasHeight: canvas.height,
+          paused,
+          cssWaves: document.querySelectorAll(".wave-svg").length,
+          links: nav.children.length,
+        });
+      })();
+    </script>
+  </body>
+</html>
